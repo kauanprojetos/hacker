@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111b">
+  <meta name="description" content="Seu painel local de evolução, estudos, carreira e finanças.">
+  <title>PROJECT: HACKER EVOLUTION</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="calendar.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">H</div><div><b>HACKER</b><span>EVOLUTION // OS</span></div></div>
+      <div class="profile">
+        <div class="avatar">GH</div><div><b id="side-rank">GREEN HAT</b><small id="side-level">LEVEL 01</small></div>
+      </div>
+      <nav id="nav">
+        <button class="nav-btn active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-btn" data-page="missions">◎ <span>Missões</span></button>
+        <button class="nav-btn" data-page="career">⌘ <span>Carreira</span></button>
+        <button class="nav-btn" data-page="study">▤ <span>Estudos</span></button>
+        <button class="nav-btn" data-page="calendar">▦ <span>Calendário 2027</span></button>
+        <button class="nav-btn" data-page="finance">◇ <span>Finanças</span></button>
+        <button class="nav-btn" data-page="achievements">✧ <span>Conquistas</span></button>
+        <button class="nav-btn" data-page="review">↗ <span>Revisão</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="pulse"></span> SISTEMA LOCAL <small>v1.0 // OFFLINE READY</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="date-label">SYSTEM DATE</div><h1 id="page-title">Dashboard</h1></div>
+        <div class="top-actions"><span class="online"><i></i> LOCAL MODE</span><button class="icon-btn" id="backup-btn" title="Exportar backup">⇩</button><button class="icon-btn" id="restore-btn" title="Importar backup">⇧</button><input type="file" id="restore-file" accept="application/json" hidden></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="hero">
+          <div><div class="eyebrow green">YOUR LIFE. YOUR MISSION. YOUR EVOLUTION.</div><h2>Continue evoluindo,<br><em>operador.</em></h2><p>Consistência vence intensidade. Execute a próxima missão.</p></div>
+          <div class="hero-rank"><div class="rank-symbol">⌁</div><span id="hero-rank">GREEN HAT</span><small id="hero-level">LEVEL 01</small></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>EXPERIÊNCIA TOTAL</span><strong id="total-xp">0 <small>XP</small></strong><div class="meter"><i id="xp-meter"></i></div><small id="xp-next">0 / 100 XP para o próximo nível</small></article>
+          <article class="stat-card"><span>SEQUÊNCIA ATUAL</span><strong id="streak">0 <small>DIAS</small></strong><small>Missões concluídas em dias consecutivos</small></article>
+          <article class="stat-card"><span>MISSÕES CONCLUÍDAS</span><strong id="completed-count">0</strong><small>Pequenas entregas, progresso real</small></article>
+          <article class="stat-card"><span>SESSÕES DE ESTUDO</span><strong id="study-count">0</strong><small>Registros de aprendizado</small></article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">FOCO IMEDIATO</div><h3>Missões de hoje</h3></div><button class="text-btn" data-goto="missions">Ver todas →</button></div>
+        <div id="today-list" class="mission-list"></div>
+        <div class="two-col">
+          <article class="panel"><div class="section-heading"><div><div class="eyebrow">DIREÇÃO</div><h3>Três pilares ativos</h3></div></div>
+            <div class="pillar"><span class="pillar-icon">⌘</span><div><b>Carreira em tecnologia</b><small>Construir competência em segurança da informação.</small></div><strong>01</strong></div>
+            <div class="pillar"><span class="pillar-icon">▤</span><div><b>Formação</b><small>Concluir a Fatec e fortalecer fundamentos.</small></div><strong>02</strong></div>
+            <div class="pillar"><span class="pillar-icon">◇</span><div><b>Independência financeira</b><small>Aumentar renda e construir reserva.</small></div><strong>03</strong></div>
+          </article>
+          <article class="panel quote-panel"><div class="eyebrow">PROTOCOLO DO OPERADOR</div><h3>Não tente provar que tem potencial.</h3><p>Transforme potencial em evidências: estudo concluído, laboratório documentado, projeto publicado e experiência prática.</p><div class="quote-tag">EXECUTE. DOCUMENTE. REPITA.</div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-missions">
+        <div class="section-heading"><div><div class="eyebrow">EXECUÇÃO</div><h3>Central de missões</h3><p class="muted">Conclua tarefas para ganhar XP. Você pode editar ou excluir missões.</p></div><button class="primary-btn" id="add-mission-open">＋ Nova missão</button></div>
+        <div class="filters"><button class="filter active" data-filter="all">Todas</button><button class="filter" data-filter="pending">Pendentes</button><button class="filter" data-filter="done">Concluídas</button></div>
+        <div id="mission-list" class="mission-list"></div>
+        <div class="panel form-panel" id="mission-form-panel" hidden><h3 id="mission-form-title">Nova missão</h3><form id="mission-form"><input type="hidden" id="mission-id"><div class="form-grid"><label>Nome da missão<input id="mission-name" required maxlength="80" placeholder="Ex.: Estudar fundamentos de redes"></label><label>Categoria<select id="mission-category"><option>Carreira</option><option>Faculdade</option><option>Finanças</option><option>Saúde</option><option>Pessoal</option></select></label><label>Frequência<select id="mission-frequency"><option value="daily">Diária</option><option value="weekly">Semanal</option><option value="once">Única</option></select></label><label>Recompensa XP<select id="mission-xp"><option value="10">10 XP · Fácil</option><option value="20" selected>20 XP · Média</option><option value="40">40 XP · Difícil</option><option value="60">60 XP · Boss</option></select></label></div><div class="form-actions"><button type="button" class="secondary-btn" id="mission-cancel">Cancelar</button><button class="primary-btn">Salvar missão</button></div></form></div>
+      </section>
+
+      <section class="page" id="page-career">
+        <div class="section-heading"><div><div class="eyebrow">ROADMAP // CYBERSECURITY</div><h3>Trilha rumo ao Red Team</h3><p class="muted">Avance na ordem. Não precisa dominar tudo de uma vez.</p></div></div>
+        <div class="roadmap" id="roadmap"></div>
+        <div class="panel form-panel"><h3>Portfólio de projetos</h3><p class="muted">Registre entregas que provam sua evolução.</p><form id="project-form" class="inline-form"><input id="project-name" required placeholder="Nome do projeto ou laboratório"><input id="project-link" placeholder="Link (opcional)"><button class="primary-btn">＋ Adicionar</button></form><div id="project-list" class="project-list"></div></div>
+      </section>
+
+      <section class="page" id="page-study">
+        <div class="section-heading"><div><div class="eyebrow">KNOWLEDGE BASE</div><h3>Diário de estudos</h3><p class="muted">Registre o que estudou, por quanto tempo e o que aprendeu.</p></div></div>
+        <div class="panel form-panel"><form id="study-form"><div class="form-grid"><label>Assunto<input id="study-topic" required placeholder="Ex.: Endereçamento IPv4"></label><label>Duração (minutos)<input id="study-minutes" type="number" min="1" max="1440" value="30" required></label></div><label>O que aprendeu?<textarea id="study-notes" rows="3" placeholder="Anote conceitos, comandos, dúvidas e referências..."></textarea></label><button class="primary-btn">Registrar sessão · +5 XP</button></form></div>
+        <div class="section-heading"><h3>Histórico</h3><span class="muted" id="study-total-time">0 minutos registrados</span></div><div id="study-list" class="study-list"></div>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="section-heading"><div><div class="eyebrow">PLANEJAMENTO // 2027</div><h3>Calendário e agenda</h3><p class="muted">Organize estudos, provas, projetos, compromissos e lembretes.</p></div></div>
+        <div class="cal-notify-row"><button class="cal-notify" id="cal-notify">Ativar notificações</button><span class="cal-notify-status" id="cal-notify-status"></span></div>
+        <div class="calendar-wrap"><div class="cal-panel"><div class="cal-toolbar"><button id="cal-prev">←</button><b class="cal-month" id="cal-month"></b><button id="cal-next">→</button></div><div class="cal-week"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div><div class="cal-grid" id="cal-grid"></div><div class="cal-legend"><span><i class="cal-dot"></i>Feriado / data especial</span><span><i class="cal-dot event"></i>Compromisso agendado</span></div><button class="cal-notify" id="cal-today" style="margin-top:12px">Ir para hoje</button></div>
+        <div class="cal-panel"><h3 id="cal-selected-label">Data selecionada</h3><div id="cal-day-events"></div><hr><h3>Novo agendamento</h3><form class="cal-form" id="cal-form"><label>O que você vai fazer?<input id="cal-title" required maxlength="90" placeholder="Ex.: Estudar anatomia"></label><label>Data<input id="cal-event-date" type="date" min="2027-01-01" max="2027-12-31" required></label><label>Horário<input id="cal-time" type="time"></label><label>Categoria<select id="cal-type"><option value="study">Estudo</option><option value="exam">Prova / entrega</option><option value="work">Trabalho</option><option value="personal">Pessoal</option><option value="workout">Treino</option><option value="other">Outro compromisso</option></select></label><label>Avisar antes<select id="cal-remind"><option value="0">No horário</option><option value="5">5 minutos</option><option value="15" selected>15 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="1440">1 dia</option></select></label><label>Observações<textarea id="cal-note" rows="2" placeholder="Detalhes opcionais"></textarea></label><button class="cal-submit">Salvar compromisso</button></form><p class="cal-note">Os feriados nacionais e o feriado estadual de SP estão marcados. Pontos facultativos podem mudar por portaria e feriados municipais dependem da cidade. Você pode adicionar datas locais manualmente.</p></div></div>
+      </section>
+
+      <section class="page" id="page-finance">
+        <div class="section-heading"><div><div class="eyebrow">PERSONAL FINANCE</div><h3>Painel financeiro</h3><p class="muted">Controle simples e local. Não é uma recomendação de investimento.</p></div></div>
+        <div class="stats-grid finance-stats"><article class="stat-card"><span>RESERVA ATUAL</span><strong id="reserve-total">R$ 0,00</strong></article><article class="stat-card"><span>RECEITAS REGISTRADAS</span><strong id="income-total">R$ 0,00</strong></article><article class="stat-card"><span>DESPESAS REGISTRADAS</span><strong id="expense-total">R$ 0,00</strong></article></div>
+        <div class="panel form-panel"><h3>Novo lançamento</h3><form id="finance-form"><div class="form-grid"><label>Descrição<input id="finance-desc" required placeholder="Ex.: Bolsa estágio"></label><label>Valor (R$)<input id="finance-value" type="number" min="0.01" step="0.01" required placeholder="0,00"></label><label>Tipo<select id="finance-type"><option value="income">Receita</option><option value="expense">Despesa</option><option value="reserve">Aporte na reserva</option></select></label><label>Data<input id="finance-date" type="date" required></label></div><button class="primary-btn">Adicionar lançamento</button></form></div>
+        <div class="section-heading"><h3>Movimentações</h3></div><div id="finance-list" class="study-list"></div>
+      </section>
+
+      <section class="page" id="page-achievements">
+        <div class="section-heading"><div><div class="eyebrow">RECOGNITION SYSTEM</div><h3>Conquistas</h3><p class="muted">Marcos desbloqueados pelo trabalho feito, não por intenção.</p></div></div><div id="achievement-grid" class="achievement-grid"></div>
+      </section>
+
+      <section class="page" id="page-review">
+        <div class="section-heading"><div><div class="eyebrow">AFTER ACTION REVIEW</div><h3>Revisão semanal</h3><p class="muted">Olhe para os fatos, ajuste o plano e continue.</p></div></div>
+        <div class="stats-grid"><article class="stat-card"><span>MISSÕES CONCLUÍDAS</span><strong id="review-done">0</strong></article><article class="stat-card"><span>TEMPO DE ESTUDO</span><strong id="review-minutes">0 min</strong></article><article class="stat-card"><span>PROJETOS REGISTRADOS</span><strong id="review-projects">0</strong></article></div>
+        <div class="panel form-panel"><h3>Reflexão da semana</h3><form id="review-form"><label>O que funcionou?<textarea id="review-good" rows="2" placeholder="Quais ações deram resultado?"></textarea></label><label>O que me atrapalhou?<textarea id="review-bad" rows="2" placeholder="Distrações, excesso de tarefas, falta de planejamento..."></textarea></label><label>Qual é a prioridade da próxima semana?<textarea id="review-next" rows="2" placeholder="Uma prioridade principal, clara e executável."></textarea></label><button class="primary-btn">Salvar revisão</button></form></div><div id="review-history" class="study-list"></div>
+      </section>
+
+      <footer>PROJECT: HACKER EVOLUTION <span>SEUS DADOS FICAM NESTE DISPOSITIVO.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="calendar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
